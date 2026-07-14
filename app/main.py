@@ -1,4 +1,4 @@
-"""CartPilot — Streamlit application entry point.
+"""PriceRadar — Streamlit application entry point.
 
 Run with:
     streamlit run app/main.py
@@ -29,14 +29,14 @@ create_all_tables()
 
 # ── Page Config (must be first Streamlit call) ────────────────────────────────
 st.set_page_config(
-    page_title=f"{settings.app_name} — Έξυπνες Αγορές",
-    page_icon="🛒",
+    page_title="PriceRadar — Grocery Prices Greece",
+    page_icon=None,
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
     menu_items={
         "Get help": None,
         "Report a Bug": None,
-        "About": f"**{settings.app_name}** v{settings.app_version}\nΣύγκριση τιμών σε ελληνικά σούπερ μάρκετ.",
+        "About": "**PriceRadar** — Compare grocery prices across Greece.",
     },
 )
 
@@ -48,6 +48,8 @@ if _css_path.exists():
 
 
 # ── Session State Defaults ────────────────────────────────────────────────────
+if "lang" not in st.session_state:
+    st.session_state["lang"] = "en"
 if "current_page" not in st.session_state:
     st.session_state["current_page"] = "home"
 if "active_chains" not in st.session_state:
@@ -57,13 +59,13 @@ if "basket_items" not in st.session_state:
 
 
 # ── Layout ────────────────────────────────────────────────────────────────────
-from app.ui.components.sidebar import render_sidebar  # noqa: E402
-from app.ui.navigation import route                    # noqa: E402
+from app.ui.components.topnav import render_topnav  # noqa: E402
+from app.ui.navigation import route                  # noqa: E402
 
-render_sidebar()
+render_topnav()
 
 # DB health warning (only in dev)
 if settings.is_development and not health_check():
-    st.error("⚠️ Δεν ήταν δυνατή η σύνδεση με τη βάση δεδομένων. Ελέγξτε τις ρυθμίσεις.")
+    st.error("Database connection failed. Check your settings.")
 
 route()

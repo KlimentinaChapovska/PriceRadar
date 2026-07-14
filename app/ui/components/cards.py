@@ -66,14 +66,8 @@ def info_banner(message: str, kind: str = "info") -> None:
     Args:
         kind: one of 'info' | 'success' | 'warning' | 'error'
     """
-    icons = {"info": "ℹ️", "success": "✅", "warning": "⚠️", "error": "❌"}
-    icon = icons.get(kind, "ℹ️")
     st.markdown(
-        f"""
-        <div class="cp-alert cp-alert--{kind}">
-          {icon}&nbsp; {message}
-        </div>
-        """,
+        f'<div class="cp-alert cp-alert--{kind}">{message}</div>',
         unsafe_allow_html=True,
     )
 
@@ -110,9 +104,9 @@ def hero_banner(title: str, subtitle: str = "") -> None:
     )
 
 
-def savings_badge(amount: float, label: str = "Εξοικονόμηση") -> None:
+def savings_badge(amount: float, label: str = "Savings") -> None:
     """Render a green savings badge."""
     st.markdown(
-        f'<span class="cp-savings-badge">💰 {label}: €{amount:.2f}</span>',
+        f'<span class="cp-savings-badge">{label}: €{amount:.2f}</span>',
         unsafe_allow_html=True,
     )

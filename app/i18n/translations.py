@@ -1,0 +1,336 @@
+"""Centralised translations — English (default), Macedonian, Greek."""
+
+from __future__ import annotations
+
+import streamlit as st
+
+_STRINGS: dict[str, dict[str, str]] = {
+    # ── Navigation ─────────────────────────────────────────────────────────────
+    "nav.home":         {"en": "Home",             "mk": "Почетна",           "el": "Αρχική"},
+    "nav.search":       {"en": "Search",            "mk": "Пребарување",       "el": "Αναζήτηση"},
+    "nav.basket":       {"en": "My Basket",         "mk": "Мојата Кошница",    "el": "Καλάθι μου"},
+    "nav.routes":       {"en": "Trip Comparison",   "mk": "Споредба Патишта",  "el": "Διαδρομές"},
+    "nav.history":      {"en": "Price History",     "mk": "Историја Цени",     "el": "Ιστορικό Τιμών"},
+    "nav.notifications":{"en": "Notifications",     "mk": "Известувања",       "el": "Ειδοποιήσεις"},
+    "nav.ai":           {"en": "AI Advice",         "mk": "AI Совети",         "el": "AI Συμβουλές"},
+    "nav.settings":     {"en": "Settings",          "mk": "Поставки",          "el": "Ρυθμίσεις"},
+
+    # ── Home ───────────────────────────────────────────────────────────────────
+    "home.eyebrow":     {"en": "PriceRadar — Greece",       "mk": "PriceRadar — Грција",      "el": "PriceRadar — Ελλάδα"},
+    "home.title_1":     {"en": "Groceries cost differently",  "mk": "Намирниците чинат различно", "el": "Τα τρόφιμα κοστίζουν αλλιώς"},
+    "home.title_2":     {"en": "five minutes down the road.", "mk": "само пет минути оттаму.",    "el": "πέντε λεπτά πιο κάτω."},
+    "home.desc":        {"en": "Compare prices across 7 supermarket chains in Greece.",
+                         "mk": "Споредете цени во 7 синџири во Грција.",
+                         "el": "Συγκρίνετε τιμές σε 7 αλυσίδες στην Ελλάδα."},
+    "home.search_placeholder": {
+        "en": "Search for milk, feta, pasta, beer…",
+        "mk": "Пребарајте млеко, сирење, тестенини, пиво…",
+        "el": "Αναζητήστε γάλα, φέτα, ζυμαρικά, μπύρα…",
+    },
+    "home.popular_label":{"en": "Popular:",    "mk": "Популарно:",    "el": "Δημοφιλή:"},
+    "home.go_search":   {"en": "Search",       "mk": "Пребарај",      "el": "Αναζήτηση"},
+    "home.chains_label":{"en": "Covered supermarkets", "mk": "Покриени синџири", "el": "Καλυπτόμενες αλυσίδες"},
+    "home.how_title":   {"en": "How it works", "mk": "Како функционира", "el": "Πώς λειτουργεί"},
+    "home.how_1":       {"en": "Search a product by name, brand, or category.",
+                         "mk": "Пребарајте производ по име, марка или категорија.",
+                         "el": "Αναζητήστε προϊόν με όνομα, μάρκα ή κατηγορία."},
+    "home.how_2":       {"en": "Compare prices across all 7 chains instantly.",
+                         "mk": "Споредете цени во сите 7 синџири веднаш.",
+                         "el": "Συγκρίνετε τιμές σε 7 αλυσίδες ακαριαία."},
+    "home.how_3":       {"en": "Build a basket and find your cheapest weekly shop.",
+                         "mk": "Направете кошница и пронајдете најевтина неделна купovina.",
+                         "el": "Φτιάξτε καλάθι και βρείτε το φθηνότερο εβδομαδιαίο ψώνι."},
+    "home.coming_soon": {"en": "Data loads after running: python -m cli.main scrape run lidl --dry-run",
+                         "mk": "Податоците се вчитуваат по: python -m cli.main scrape run lidl --dry-run",
+                         "el": "Τα δεδομένα φορτώνονται μετά από: python -m cli.main scrape run lidl --dry-run"},
+
+    # ── Search ─────────────────────────────────────────────────────────────────
+    "search.title":     {"en": "Search Products",      "mk": "Пребарување Производи", "el": "Αναζήτηση Προϊόντων"},
+    "search.subtitle":  {"en": "Find and compare prices across chains",
+                         "mk": "Најдете и споредете цени низ сите продавници",
+                         "el": "Βρείτε και συγκρίνετε τιμές σε όλες τις αλυσίδες"},
+    "search.placeholder":{
+        "en": "e.g. fresh milk, feta PDO, Barilla spaghetti…",
+        "mk": "пр. свежо млеко, фета, Barilla шпагети…",
+        "el": "π.χ. γάλα φρέσκο, φέτα ΠΟΠ, Barilla spaghetti…",
+    },
+    "search.clear":     {"en": "Clear",       "mk": "Исчисти",   "el": "Καθαρισμός"},
+    "search.results_for":{"en": "results for", "mk": "резултати за", "el": "αποτελέσματα για"},
+    "search.no_results_for":{"en": "No results for", "mk": "Нема резултати за", "el": "Δεν βρέθηκαν αποτελέσματα για"},
+    "search.no_results_hint":{
+        "en": "Try different terms or run scrape run to load products.",
+        "mk": "Пробајте различни термини или стартувајте scrape run.",
+        "el": "Δοκιμάστε διαφορετικούς όρους ή εκτελέστε scrape run.",
+    },
+    "search.compare":   {"en": "Compare prices", "mk": "Спореди цени", "el": "Σύγκριση τιμών"},
+    "search.details":   {"en": "Details",         "mk": "Детали",       "el": "Λεπτομέρειες"},
+    "search.back":      {"en": "Back to results", "mk": "Назад",        "el": "Πίσω"},
+    "search.price_comparison":{"en": "Price comparison", "mk": "Споредба на цени", "el": "Σύγκριση τιμών"},
+    "search.chains_found": {"en": "chains",       "mk": "продавници",   "el": "αλυσίδες"},
+    "search.store_singular":{"en": "chain",       "mk": "продавница",   "el": "αλυσίδα"},
+    "search.in_stock":  {"en": "In stock",    "mk": "На залиха",   "el": "Διαθέσιμο"},
+    "search.out_of_stock":{"en": "Out of stock","mk": "Нема залиха", "el": "Μη διαθέσιμο"},
+    "search.per_unit":  {"en": "per unit",    "mk": "по единица",  "el": "ανά μονάδα"},
+    "search.popular":   {"en": "Popular searches", "mk": "Популарно", "el": "Δημοφιλείς αναζητήσεις"},
+    "search.empty_hint":{"en": "Start typing to find products",
+                         "mk": "Почнете да пишувате за производи",
+                         "el": "Πληκτρολογήστε για να βρείτε προϊόντα"},
+    "search.no_prices": {"en": "No prices yet",  "mk": "Нема цени",   "el": "Δεν υπάρχουν τιμές"},
+    "search.no_prices_hint":{
+        "en": "Run scrape to load prices.",
+        "mk": "Стартувај scrape за да вчиташ цени.",
+        "el": "Εκτελέστε scrape για να φορτωθούν τιμές.",
+    },
+    "search.updated":   {"en": "Updated",     "mk": "Ажурирано",   "el": "Ενημέρωση"},
+    "search.from_price":{"en": "From",         "mk": "Од",          "el": "Από"},
+    "search.savings":   {"en": "Save up to",   "mk": "Заштедете до","el": "Εξοικονομήστε έως"},
+    "search.by_buying_from":{"en": "by choosing the cheapest chain",
+                             "mk": "избирајќи ја најевтината продавница",
+                             "el": "αγοράζοντας από το φθηνότερο κατάστημα"},
+
+    # ── Basket ─────────────────────────────────────────────────────────────────
+    "basket.title":     {"en": "My Basket",         "mk": "Мојата Кошница",    "el": "Καλάθι μου"},
+    "basket.subtitle":  {"en": "Compare basket totals across supermarkets",
+                         "mk": "Споредете ги збировите на кошницата",
+                         "el": "Συγκρίνετε σύνολα καλαθιού ανά κατάστημα"},
+    "basket.new":       {"en": "New basket",        "mk": "Нова кошница",      "el": "Νέο καλάθι"},
+    "basket.add_product":{"en": "Add product",      "mk": "Додај производ",    "el": "Προσθήκη προϊόντος"},
+    "basket.search_placeholder":{"en": "Search products to add…",
+                                  "mk": "Пребарај производи за додавање…",
+                                  "el": "Αναζητήστε προϊόντα για προσθήκη…"},
+    "basket.empty":     {"en": "Basket is empty. Add products to compare prices.",
+                         "mk": "Кошницата е празна.",
+                         "el": "Το καλάθι είναι άδειο."},
+    "basket.comparison_title":{"en": "Basket comparison", "mk": "Споредба на кошница", "el": "Σύγκριση καλαθιού"},
+    "basket.cheapest":  {"en": "Cheapest basket",   "mk": "Најевтина кошница", "el": "Φθηνότερο καλάθι"},
+    "basket.mixed_title":{"en": "Mixed basket",     "mk": "Мешана кошница",    "el": "Μικτό καλάθι"},
+    "basket.mixed_sub": {"en": "Cheapest product from each chain",
+                         "mk": "Најевтин производ од секоја продавница",
+                         "el": "Φθηνότερο προϊόν από κάθε αλυσίδα"},
+    "basket.savings":   {"en": "Save up to",        "mk": "Заштедете до",      "el": "Εξοικονομήστε έως"},
+    "basket.completeness":{"en": "complete",        "mk": "комплетно",         "el": "πληρότητα"},
+    "basket.missing":   {"en": "Missing",           "mk": "Недостасуваат",     "el": "Λείπουν"},
+    "basket.substitutes":{"en": "Alternatives",     "mk": "Алтернативи",       "el": "Εναλλακτικά"},
+    "basket.no_prices": {"en": "No prices available. Run the scraper to load prices.",
+                         "mk": "Нема цени. Стартувај го scraperот.",
+                         "el": "Δεν υπάρχουν τιμές. Εκτελέστε το scraper."},
+    "basket.rename":    {"en": "Rename",            "mk": "Преименувај",       "el": "Μετονομασία"},
+    "basket.delete":    {"en": "Delete basket",     "mk": "Избриши кошница",   "el": "Διαγραφή καλαθιού"},
+    "basket.select":    {"en": "Select basket",     "mk": "Изберете кошница",  "el": "Επιλογή καλαθιού"},
+
+    # ── Routes ─────────────────────────────────────────────────────────────────
+    "routes.title":     {"en": "Trip Comparison",   "mk": "Споредба на Патишта",  "el": "Σύγκριση Διαδρομών"},
+    "routes.subtitle":  {"en": "Find the cheapest store including travel costs",
+                         "mk": "Најдете ја најевтината продавница вклучувајќи ги патните трошоци",
+                         "el": "Βρείτε το φθηνότερο κατάστημα συμπεριλαμβανομένων των εξόδων ταξιδιού"},
+    "routes.location":  {"en": "Your Location",     "mk": "Вашата Локација",   "el": "Η Τοποθεσία σας"},
+    "routes.saved":     {"en": "Saved Locations",   "mk": "Зачувани Локации",  "el": "Αποθηκευμένες Τοποθεσίες"},
+    "routes.manual":    {"en": "Enter Coordinates", "mk": "Внеси Координати",  "el": "Εισαγωγή Συντεταγμένων"},
+    "routes.fuel":      {"en": "Fuel Settings",     "mk": "Поставки за Гориво","el": "Ρυθμίσεις Καυσίμου"},
+    "routes.estimate_warning":{
+        "en": "Distances are estimates (straight-line × 1.3). Connect a routing API for accuracy.",
+        "mk": "Растојанијата се проценки. Поврзете routing API за точност.",
+        "el": "Οι αποστάσεις είναι εκτιμήσεις (ευθεία × 1.3). Συνδέστε routing API.",
+    },
+
+    # ── Common ─────────────────────────────────────────────────────────────────
+    "common.save":      {"en": "Save",        "mk": "Зачувај",    "el": "Αποθήκευση"},
+    "common.cancel":    {"en": "Cancel",      "mk": "Откажи",     "el": "Ακύρωση"},
+    "common.delete":    {"en": "Delete",      "mk": "Избриши",    "el": "Διαγραφή"},
+    "common.confirm":   {"en": "Confirm",     "mk": "Потврди",    "el": "Επιβεβαίωση"},
+    "common.loading":   {"en": "Loading…",    "mk": "Вчитување…", "el": "Φόρτωση…"},
+    "common.error":     {"en": "Error",       "mk": "Грешка",     "el": "Σφάλμα"},
+    "common.no_data":   {"en": "No data",     "mk": "Нема податоци", "el": "Χωρίς δεδομένα"},
+    "common.coming_soon":{"en": "Coming soon","mk": "Наскоро",    "el": "Σύντομα"},
+    "today":            {"en": "today",       "mk": "денес",      "el": "σήμερα"},
+    "yesterday":        {"en": "yesterday",   "mk": "вчера",      "el": "χθες"},
+    "days_ago":         {"en": "{n} days ago","mk": "пред {n} дена","el": "{n} μέρες πριν"},
+
+    # ── Basket — extended ──────────────────────────────────────────────────────
+    "basket.new_short":     {"en": "+ New",        "mk": "+ Нова",       "el": "+ Νέο"},
+    "basket.no_baskets":    {"en": "No baskets yet.", "mk": "Нема кошници.", "el": "Δεν υπάρχουν καλάθια."},
+    "basket.create_first":  {"en": "Create your first basket",
+                             "mk": "Создадете ја вашата прва кошница",
+                             "el": "Δημιουργήστε το πρώτο σας καλάθι"},
+    "basket.create_first_hint": {
+        "en": "Press + New to get started.",
+        "mk": "Притиснете + Нова за да започнете.",
+        "el": "Πατήστε + Νέο για να ξεκινήσετε.",
+    },
+    "basket.new_name":      {"en": "New name",     "mk": "Ново ime",     "el": "Νέο όνομα"},
+    "basket.save_name":     {"en": "Save",          "mk": "Зачувај",      "el": "Αποθήκευση"},
+    "basket.cancel":        {"en": "Cancel",        "mk": "Откажи",       "el": "Ακύρωση"},
+    "basket.rename_btn":    {"en": "Rename",        "mk": "Преименувај",  "el": "Μετονομασία"},
+    "basket.delete_btn":    {"en": "Delete",        "mk": "Избриши",      "el": "Διαγραφή"},
+    "basket.confirm_delete":{"en": "Confirm delete","mk": "Потврди",      "el": "Επιβεβαίωση"},
+    "basket.add_section":   {"en": "Add Product",   "mk": "Додај Производ","el": "Προσθήκη Προϊόντος"},
+    "basket.add_placeholder":{"en": "e.g. milk, feta, Barilla spaghetti…",
+                              "mk": "пр. млеко, фета, Barilla шпагети…",
+                              "el": "π.χ. γάλα, φέτα, Barilla spaghetti…"},
+    "basket.add_btn":       {"en": "+",             "mk": "+",            "el": "+"},
+    "basket.no_results_for":{"en": "No results for","mk": "Нема за",      "el": "Δεν βρέθηκαν για"},
+    "basket.items_section": {"en": "Products",      "mk": "Производи",    "el": "Προϊόντα"},
+    "basket.remove":        {"en": "Remove",        "mk": "Отстрани",     "el": "Αφαίρεση"},
+    "basket.empty_items":   {"en": "Basket is empty. Search above to add products.",
+                             "mk": "Кошницата е празна. Пребарајте горе за да додадете производи.",
+                             "el": "Το καλάθι είναι άδειο. Αναζητήστε παραπάνω."},
+    "basket.cheapest_label":{"en": "Cheapest",      "mk": "Најевтино",    "el": "Φθηνότερο"},
+    "basket.more":          {"en": "+{n} more",     "mk": "+{n} повеќе",  "el": "+{n} ακόμα"},
+    "basket.missing_label": {"en": "Missing:",      "mk": "Недостасуваат:","el": "Λείπουν:"},
+    "basket.similar_pct":   {"en": "% match",       "mk": "% совпаѓање",  "el": "% ομοιότητα"},
+    "basket.not_found":     {"en": "No similar products found.",
+                             "mk": "Нема слични производи.",
+                             "el": "Δεν βρέθηκαν παρόμοια προϊόντα."},
+    "basket.alternatives_for":{"en": "Alternatives for {n} missing",
+                               "mk": "Алтернативи за {n} недостасувачки",
+                               "el": "Εναλλακτικά για {n} λείποντα"},
+    "basket.instead_of":    {"en": "Instead of:",  "mk": "Наместо:",     "el": "Αντί για:"},
+    "basket.savings_title": {"en": "You could save {amount} ({pct}%)",
+                             "mk": "Можете да заштедите {amount} ({pct}%)",
+                             "el": "Μπορείτε να εξοικονομήσετε {amount} ({pct}%)"},
+    "basket.savings_vs":    {"en": "vs {chain} — using mixed basket",
+                             "mk": "vs {chain} — со мешана кошница",
+                             "el": "έναντι {chain} — με μικτό καλάθι"},
+    "basket.uncovered":     {"en": "{n} products not found in any store",
+                             "mk": "{n} производи не се во ниедна продавница",
+                             "el": "{n} προϊόντα δεν βρέθηκαν σε κανένα κατάστημα"},
+    "basket.no_prices_alert":{"en": "No prices found. Run scrape run lidl or scrape run ab to load prices.",
+                              "mk": "Нема цени. Стартувај scrape run lidl или scrape run ab.",
+                              "el": "Δεν βρέθηκαν τιμές. Εκτελέστε scrape run lidl ή scrape run ab."},
+
+    # ── Routes — extended ──────────────────────────────────────────────────────
+    "routes.fuel_type":     {"en": "Fuel type",         "mk": "Вид гориво",         "el": "Τύπος καυσίμου"},
+    "routes.price_per_litre":{"en": "Price per litre (€)","mk": "Цена по литар (€)", "el": "Τιμή ανά λίτρο (€)"},
+    "routes.consumption":   {"en": "Consumption (L/100km)","mk": "Потрошувачка (L/100km)","el": "Κατανάλωση (L/100km)"},
+    "routes.distance":      {"en": "Distance",          "mk": "Растојание",         "el": "Απόσταση"},
+    "routes.drive_time":    {"en": "Drive time",        "mk": "Време на вожња",     "el": "Χρόνος οδήγησης"},
+    "routes.km_label":      {"en": "km",                "mk": "km",                 "el": "χλμ."},
+    "routes.min_label":     {"en": "min",               "mk": "мин",                "el": "λεπτ."},
+    "routes.effective_cost":{"en": "Effective cost",    "mk": "Вкупни трошоци",     "el": "Αποτελεσματικό κόστος"},
+    "routes.my_location":   {"en": "My Location",  "mk": "Мојата Локација","el": "Η Τοποθεσία μου"},
+    "routes.no_saved":      {"en": "No saved locations. Use the manual input tab.",
+                             "mk": "Нема зачувани локации. Користи рачен внес.",
+                             "el": "Δεν υπάρχουν αποθηκευμένες τοποθεσίες."},
+    "routes.select_saved":  {"en": "Select saved location", "mk": "Изберете", "el": "Επιλέξτε"},
+    "routes.delete_location":{"en": "Delete location","mk": "Избриши локација","el": "Διαγραφή τοποθεσίας"},
+    "routes.latitude":      {"en": "Latitude",      "mk": "Географска ширина","el": "Γεωγραφικό Πλάτος"},
+    "routes.longitude":     {"en": "Longitude",     "mk": "Географска должина","el": "Γεωγραφικό Μήκος"},
+    "routes.location_label_input":{"en": "Location label", "mk": "Ознака за локација","el": "Ετικέτα τοποθεσίας"},
+    "routes.location_placeholder":{"en": "e.g. Home, Hotel, Office",
+                                   "mk": "пр. Дома, Хотел, Канцеларија",
+                                   "el": "π.χ. Σπίτι, Ξενοδοχείο, Γραφείο"},
+    "routes.use_location":  {"en": "Use this location","mk": "Користи локација","el": "Χρήση τοποθεσίας"},
+    "routes.save_location": {"en": "Save location", "mk": "Зачувај локација","el": "Αποθήκευση τοποθεσίας"},
+    "routes.coords_hint_title":{"en": "How to find your coordinates:",
+                                "mk": "Како да ги најдете координатите:",
+                                "el": "Πώς να βρείτε τις συντεταγμένες σας:"},
+    "routes.coords_hint_body":{"en": "Google Maps → right-click on map → 'What's here?'",
+                               "mk": "Google Maps → десен клик → 'Што има тука?'",
+                               "el": "Google Maps → δεξί κλικ → «Τι υπάρχει εδώ;»"},
+    "routes.coords_example":{"en": "You'll see: 37.9838, 23.7275",
+                             "mk": "Ќе видите: 37.9838, 23.7275",
+                             "el": "Θα δείτε: 37.9838, 23.7275"},
+    "routes.saved_tab":     {"en": "Saved",         "mk": "Зачувани",     "el": "Αποθηκευμένες"},
+    "routes.manual_tab":    {"en": "Manual Input",  "mk": "Рачен Внес",   "el": "Χειροκίνητη Εισαγωγή"},
+    "routes.location_saved":{"en": "Location saved!","mk": "Локацијата е зачувана!","el": "Τοποθεσία αποθηκεύτηκε!"},
+    "routes.unleaded95":    {"en": "Unleaded 95",   "mk": "Безоловен 95", "el": "Αμόλυβδη 95"},
+    "routes.diesel":        {"en": "Diesel",        "mk": "Дизел",        "el": "Diesel"},
+    "routes.unleaded100":   {"en": "Unleaded 100",  "mk": "Безоловен 100","el": "Αμόλυβδη 100"},
+    "routes.best_overall":  {"en": "Best Overall",  "mk": "Најдобар Избор","el": "Καλύτερη Επιλογή"},
+    "routes.cheapest_basket_badge":{"en": "Cheapest Basket","mk": "Најевтина Кошница","el": "Φθηνότερο Καλάθι"},
+    "routes.estimate_mark": {"en": " (estimate)",   "mk": " (проценка)",  "el": " (εκτίμηση)"},
+    "routes.fuel_roundtrip":{"en": "Fuel — round trip {km} km",
+                             "mk": "Гориво — повратно {km} km",
+                             "el": "Καύσιμα — μετ/επιστροφή {km} km"},
+    "routes.basket_label":  {"en": "Basket:",       "mk": "Кошница:",     "el": "Καλάθι:"},
+    "routes.coverage":      {"en": "coverage",      "mk": "покриеност",   "el": "πληρότητα"},
+    "routes.no_coords":     {"en": "Store coordinates unavailable",
+                             "mk": "Координатите на продавницата не се достапни",
+                             "el": "Συντεταγμένες καταστήματος μη διαθέσιμες"},
+    "routes.comparison_for":{"en": "Comparison for:", "mk": "Споредба за:", "el": "Σύγκριση για:"},
+    "routes.no_basket_alert":{"en": "No basket selected. Go to My Basket, create a basket with products, and return here.",
+                              "mk": "Нема избрана кошница. Одете во Мојата Кошница, создадете кошница и вратете се.",
+                              "el": "Δεν έχετε επιλέξει καλάθι. Μεταβείτε στο Καλάθι μου και επιστρέψτε."},
+    "routes.no_location_alert":{"en": "Enter your location above to start the comparison.",
+                                "mk": "Внесете ја вашата локација погоре за да започнете.",
+                                "el": "Εισαγάγετε την τοποθεσία σας παραπάνω."},
+    "routes.no_prices_alert":{"en": "No prices in basket. Run scrape run lidl or scrape run ab.",
+                              "mk": "Нема цени во кошницата. Стартувај scrape run.",
+                              "el": "Δεν βρέθηκαν τιμές. Εκτελέστε scrape run."},
+    "routes.no_results":    {"en": "No results found.", "mk": "Нема резултати.", "el": "Δεν βρέθηκαν αποτελέσματα."},
+    "routes.full_table":    {"en": "Full Comparison Table", "mk": "Целосна Табела", "el": "Πλήρης Πίνακας Σύγκρισης"},
+    "routes.col_store":     {"en": "Store",          "mk": "Продавница",   "el": "Κατάστημα"},
+    "routes.col_basket":    {"en": "Basket (€)",     "mk": "Кошница (€)",  "el": "Καλάθι (€)"},
+    "routes.col_distance":  {"en": "Distance (km)",  "mk": "Растојание (km)","el": "Απόσταση (km)"},
+    "routes.col_time":      {"en": "Time (min)",     "mk": "Време (мин)",  "el": "Χρόνος (λεπτά)"},
+    "routes.col_fuel":      {"en": "Fuel (€)",       "mk": "Гориво (€)",   "el": "Καύσιμα (€)"},
+    "routes.col_effective": {"en": "Effective (€)",  "mk": "Вкупно (€)",   "el": "Αποτελεσματικό (€)"},
+    "routes.col_coverage":  {"en": "Coverage",       "mk": "Покриеност",   "el": "Πληρότητα"},
+
+    # ── Routes — step flow ────────────────────────────────────────────────────
+    "routes.step_basket":   {"en": "Step 1 — Choose basket",      "mk": "Чекор 1 — Изберете кошница",   "el": "Βήμα 1 — Επιλέξτε καλάθι"},
+    "routes.step_location": {"en": "Step 2 — Set your location",  "mk": "Чекор 2 — Поставете локација", "el": "Βήμα 2 — Ορίστε τοποθεσία"},
+    "routes.step_fuel":     {"en": "Step 3 — Fuel details",       "mk": "Чекор 3 — Детали за гориво",   "el": "Βήμα 3 — Λεπτομέρειες καυσίμου"},
+    "routes.step_results":  {"en": "Step 4 — Results",            "mk": "Чекор 4 — Резултати",          "el": "Βήμα 4 — Αποτελέσματα"},
+    "routes.compare_btn":   {"en": "Compare Stores",              "mk": "Спореди Продавници",            "el": "Σύγκριση Καταστημάτων"},
+    "routes.basket_selected":{"en": "Basket: {name}",             "mk": "Кошница: {name}",              "el": "Καλάθι: {name}"},
+    "routes.basket_items_n":{"en": "{n} items",                   "mk": "{n} производи",                "el": "{n} προϊόντα"},
+    "routes.no_basket_link":{"en": "Go to My Basket",             "mk": "Одете во Мојата Кошница",      "el": "Μεταβείτε στο Καλάθι μου"},
+    "routes.step_intro":    {"en": "Complete the steps below then click Compare Stores to see results.",
+                             "mk": "Пополнете ги чекорите и кликнете Спореди Продавници.",
+                             "el": "Συμπληρώστε τα βήματα και κάντε κλικ στο Σύγκριση Καταστημάτων."},
+
+    # ── Search — basket integration ────────────────────────────────────────────
+    "search.add_to_basket": {"en": "Add to basket",               "mk": "Додај во кошница",             "el": "Προσθήκη στο καλάθι"},
+    "search.select_basket": {"en": "Add to:",                     "mk": "Додај во:",                    "el": "Προσθήκη σε:"},
+    "search.view_basket":   {"en": "View basket",                 "mk": "Прегледај кошница",            "el": "Εμφάνιση καλαθιού"},
+    "search.added_confirm": {"en": "Added to basket",             "mk": "Додадено во кошницата",        "el": "Προστέθηκε στο καλάθι"},
+    "search.create_basket_add":{"en": "Create basket and add",    "mk": "Создај кошница и додај",       "el": "Δημιουργία καλαθιού"},
+    "search.no_basket_hint":{"en": "No baskets yet. Create one to start saving products.",
+                             "mk": "Нема кошници. Создадете кошница за да почнете.",
+                             "el": "Δεν υπάρχουν καλάθια. Δημιουργήστε ένα για να ξεκινήσετε."},
+
+    # ── Basket — trip compare integration ─────────────────────────────────────
+    "basket.compare_trip":  {"en": "Compare Trip Cost",           "mk": "Спореди Патни Трошоци",        "el": "Σύγκριση Κόστους Ταξιδιού"},
+    "basket.compare_trip_hint":{"en": "See which store is cheapest when travel costs are included.",
+                               "mk": "Видете која продавница е најевтина со патните трошоци.",
+                               "el": "Δείτε ποιο κατάστημα είναι φθηνότερο με τα έξοδα ταξιδιού."},
+    "basket.go_search":     {"en": "Search Products",             "mk": "Пребарај Производи",           "el": "Αναζήτηση Προϊόντων"},
+    "basket.empty_go_search":{"en": "Search for products to add to your basket.",
+                              "mk": "Пребарајте производи за да ги додадете во вашата кошница.",
+                              "el": "Αναζητήστε προϊόντα για να τα προσθέσετε στο καλάθι σας."},
+
+    # ── Language names ─────────────────────────────────────────────────────────
+    "lang.en":          {"en": "English",     "mk": "Англиски",   "el": "Αγγλικά"},
+    "lang.mk":          {"en": "Macedonian",  "mk": "Македонски", "el": "Μακεδονικά"},
+    "lang.el":          {"en": "Greek",       "mk": "Грчки",      "el": "Ελληνικά"},
+}
+
+
+def get_lang() -> str:
+    """Return the active language code (en / mk / el)."""
+    try:
+        return st.session_state.get("lang", "en")
+    except Exception:
+        return "en"
+
+
+def set_lang(code: str) -> None:
+    """Persist the chosen language in session state."""
+    st.session_state["lang"] = code
+
+
+def t(key: str, **kwargs: object) -> str:
+    """Translate *key* to the active language, falling back to English.
+
+    Supports simple placeholder substitution: t("days_ago", n=3) → "3 days ago"
+    """
+    lang = get_lang()
+    row = _STRINGS.get(key)
+    if row is None:
+        return key  # graceful fallback
+    text = row.get(lang) or row.get("en") or key
+    if kwargs:
+        for k, v in kwargs.items():
+            text = text.replace(f"{{{k}}}", str(v))
+    return text
